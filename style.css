@@ -1,0 +1,96 @@
+body {
+    background-image: url('images/backg.jpg');
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 500px;   
+    padding: 50px;
+}
+
+.mobj {
+    background-image: url('images/mobj.png');
+    background-size: cover;
+    position: absolute;
+    padding: 50px;
+    width: 400px;
+    height: 400px;
+    top: 70%; 
+    left: 0;
+    cursor: pointer;
+    transition: all 5s linear;
+}
+
+.mobj:hover {
+    transform: translate(4000px, -1600px);
+}
+
+.mpsobj {
+    background-image: url('images/sobj.png');
+    background-size: cover;
+    width: 200px;
+    height: 200px;
+}
+
+.sobj1 {
+    animation: flysobj 1.8s ease-in-out infinite alternate;
+    animation-delay: 0s;
+}
+
+.sobj2 {
+    animation: flysobj 2.2s ease-in-out infinite alternate;
+    animation-delay: 2.5s;
+}
+
+.sobj3 {
+    animation: flysobj 2.5s ease-in-out infinite alternate;
+    animation-delay: 1s;
+}
+
+.bobj {
+    background-image: url('images/bobj.png');
+    background-size: cover;
+    width: 200px;
+    height: 200px;
+    top: -200px; 
+    right: 0;
+    position: absolute;
+    z-index: -1;
+    animation: drifting 10s ease-in-out infinite;
+}
+
+.fobj {
+    background-image: url('images/fobj.png');
+    z-index: 10;
+    background-size: cover;
+    width: 300px;
+    height: 300px;
+    top: 0; 
+    right: 0;
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    animation: warp 10s ease-in-out infinite;
+}
+
+/*background-color: #474269;*/
+
+@keyframes flysobj {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(800px);
+    }
+}
+
+@keyframes drifting {
+    from { transform: translate(0); }
+    to { transform: translate(-4000px, 1600px); }
+}
+
+@keyframes warp {
+    from {rotate: 0;}
+    to {rotate: 360deg;}
+}
